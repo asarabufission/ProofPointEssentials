@@ -1,0 +1,323 @@
+2026-04-01 13:27:50,400 | INFO | app.main | [2m2026-04-01 13:27:50[0m [[32m[1minfo     [0m] [1mApp startup                   [0m
+2026-04-01 13:27:50,401 | INFO | app.db.database | [2m2026-04-01 13:27:50[0m [[32m[1minfo     [0m] [1mConnecting to PostgreSQL      [0m [36mdsn[0m=[35mpostgresql://postgres:admin@localhost:5432/ProofPoint[0m
+2026-04-01 13:28:18,017 | INFO | app.services.browser | [2m2026-04-01 13:28:18[0m [[32m[1minfo     [0m] [1mStarting browser              [0m [36mheadless[0m=[35mFalse[0m
+2026-04-01 13:28:18,018 | ERROR | asyncio | Task exception was never retrieved
+future: <Task finished name='Task-13' coro=<Connection.run() done, defined at C:\Users\FL_LPT-845\source\POC\ProofPointService\venv\Lib\site-packages\playwright\_impl\_connection.py:272> exception=NotImplementedError()>
+Traceback (most recent call last):
+  File "C:\Users\FL_LPT-845\source\POC\ProofPointService\venv\Lib\site-packages\playwright\_impl\_connection.py", line 279, in run
+    await self._transport.connect()
+  File "C:\Users\FL_LPT-845\source\POC\ProofPointService\venv\Lib\site-packages\playwright\_impl\_transport.py", line 133, in connect
+    raise exc
+  File "C:\Users\FL_LPT-845\source\POC\ProofPointService\venv\Lib\site-packages\playwright\_impl\_transport.py", line 120, in connect
+    self._proc = await asyncio.create_subprocess_exec(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+    )
+    ^
+  File "C:\Users\FL_LPT-845\AppData\Local\Programs\Python\Python314\Lib\asyncio\subprocess.py", line 224, in create_subprocess_exec
+    transport, protocol = await loop.subprocess_exec(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        stderr=stderr, **kwds)
+        ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\FL_LPT-845\AppData\Local\Programs\Python\Python314\Lib\asyncio\base_events.py", line 1798, in subprocess_exec
+    transport = await self._make_subprocess_transport(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        protocol, popen_args, False, stdin, stdout, stderr,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        bufsize, **kwargs)
+        ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\FL_LPT-845\AppData\Local\Programs\Python\Python314\Lib\asyncio\base_events.py", line 533, in _make_subprocess_transport
+    raise NotImplementedError
+NotImplementedError
+2026-04-01 13:28:18,083 | ERROR | app.api.routes | [2m2026-04-01 13:28:18[0m [[31m[1merror    [0m] [1mProofpoint job failed         [0m [36merror[0m=[35m[0m
+Traceback (most recent call last):
+  File "C:\Users\FL_LPT-845\source\POC\ProofPointService\app\api\routes.py", line 14, in run_proofpoint_job
+    context, page = await browser.start()
+                    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\FL_LPT-845\source\POC\ProofPointService\app\services\browser.py", line 15, in start
+    self.playwright = await async_playwright().start()
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\FL_LPT-845\source\POC\ProofPointService\venv\Lib\site-packages\playwright\async_api\_context_manager.py", line 51, in start
+    return await self.__aenter__()
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\FL_LPT-845\source\POC\ProofPointService\venv\Lib\site-packages\playwright\async_api\_context_manager.py", line 46, in __aenter__
+    playwright = AsyncPlaywright(next(iter(done)).result())
+                                 ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\FL_LPT-845\source\POC\ProofPointService\venv\Lib\site-packages\playwright\_impl\_transport.py", line 120, in connect
+    self._proc = await asyncio.create_subprocess_exec(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+    )
+    ^
+  File "C:\Users\FL_LPT-845\AppData\Local\Programs\Python\Python314\Lib\asyncio\subprocess.py", line 224, in create_subprocess_exec
+    transport, protocol = await loop.subprocess_exec(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        stderr=stderr, **kwds)
+        ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\FL_LPT-845\AppData\Local\Programs\Python\Python314\Lib\asyncio\base_events.py", line 1798, in subprocess_exec
+    transport = await self._make_subprocess_transport(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        protocol, popen_args, False, stdin, stdout, stderr,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        bufsize, **kwargs)
+        ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\FL_LPT-845\AppData\Local\Programs\Python\Python314\Lib\asyncio\base_events.py", line 533, in _make_subprocess_transport
+    raise NotImplementedError
+NotImplementedError
+2026-04-01 13:28:18,084 | INFO | app.services.browser | [2m2026-04-01 13:28:18[0m [[32m[1minfo     [0m] [1mStopping browser              [0m
+2026-04-01 13:30:45,779 | INFO | app.main | [2m2026-04-01 13:30:45[0m [[32m[1minfo     [0m] [1mApp shutdown                  [0m
+2026-04-01 13:30:45,786 | INFO | app.db.database | [2m2026-04-01 13:30:45[0m [[32m[1minfo     [0m] [1mPostgreSQL pool closed        [0m
+2026-04-01 13:30:47,693 | INFO | app.main | [2m2026-04-01 13:30:47[0m [[32m[1minfo     [0m] [1mApp startup                   [0m
+2026-04-01 13:30:47,693 | INFO | app.db.database | [2m2026-04-01 13:30:47[0m [[32m[1minfo     [0m] [1mConnecting to PostgreSQL      [0m [36mdsn[0m=[35mpostgresql://postgres:admin@localhost:5432/ProofPoint[0m
+2026-04-01 13:31:15,297 | INFO | app.main | [2m2026-04-01 13:31:15[0m [[32m[1minfo     [0m] [1mApp shutdown                  [0m
+2026-04-01 13:31:15,304 | INFO | app.db.database | [2m2026-04-01 13:31:15[0m [[32m[1minfo     [0m] [1mPostgreSQL pool closed        [0m
+2026-04-01 13:31:16,818 | INFO | app.main | [2m2026-04-01 13:31:16[0m [[32m[1minfo     [0m] [1mApp startup                   [0m
+2026-04-01 13:31:16,819 | INFO | app.db.database | [2m2026-04-01 13:31:16[0m [[32m[1minfo     [0m] [1mConnecting to PostgreSQL      [0m [36mdsn[0m=[35mpostgresql://postgres:admin@localhost:5432/ProofPoint[0m
+2026-04-01 13:31:39,338 | INFO | app.main | [2m2026-04-01 13:31:39[0m [[32m[1minfo     [0m] [1mApp shutdown                  [0m
+2026-04-01 13:31:39,344 | INFO | app.db.database | [2m2026-04-01 13:31:39[0m [[32m[1minfo     [0m] [1mPostgreSQL pool closed        [0m
+2026-04-01 13:31:40,996 | INFO | app.main | [2m2026-04-01 13:31:40[0m [[32m[1minfo     [0m] [1mApp startup                   [0m
+2026-04-01 13:31:40,997 | INFO | app.db.database | [2m2026-04-01 13:31:40[0m [[32m[1minfo     [0m] [1mConnecting to PostgreSQL      [0m [36mdsn[0m=[35mpostgresql://postgres:admin@localhost:5432/ProofPoint[0m
+2026-04-01 13:33:23,008 | INFO | app.main | [2m2026-04-01 13:33:23[0m [[32m[1minfo     [0m] [1mApp shutdown                  [0m
+2026-04-01 13:33:23,015 | INFO | app.db.database | [2m2026-04-01 13:33:23[0m [[32m[1minfo     [0m] [1mPostgreSQL pool closed        [0m
+2026-04-01 13:33:24,658 | INFO | app.main | [2m2026-04-01 13:33:24[0m [[32m[1minfo     [0m] [1mApp startup                   [0m
+2026-04-01 13:33:24,659 | INFO | app.db.database | [2m2026-04-01 13:33:24[0m [[32m[1minfo     [0m] [1mConnecting to PostgreSQL      [0m [36mdsn[0m=[35mpostgresql://postgres:admin@localhost:5432/ProofPoint[0m
+2026-04-01 13:33:37,213 | INFO | app.services.browser | [2m2026-04-01 13:33:37[0m [[32m[1minfo     [0m] [1mStarting browser              [0m [36mheadless[0m=[35mFalse[0m
+2026-04-01 13:33:37,214 | ERROR | asyncio | Task exception was never retrieved
+future: <Task finished name='Task-12' coro=<Connection.run() done, defined at C:\Users\FL_LPT-845\source\POC\ProofPointService\venv\Lib\site-packages\playwright\_impl\_connection.py:272> exception=NotImplementedError()>
+Traceback (most recent call last):
+  File "C:\Users\FL_LPT-845\source\POC\ProofPointService\venv\Lib\site-packages\playwright\_impl\_connection.py", line 279, in run
+    await self._transport.connect()
+  File "C:\Users\FL_LPT-845\source\POC\ProofPointService\venv\Lib\site-packages\playwright\_impl\_transport.py", line 133, in connect
+    raise exc
+  File "C:\Users\FL_LPT-845\source\POC\ProofPointService\venv\Lib\site-packages\playwright\_impl\_transport.py", line 120, in connect
+    self._proc = await asyncio.create_subprocess_exec(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+    )
+    ^
+  File "C:\Users\FL_LPT-845\AppData\Local\Programs\Python\Python314\Lib\asyncio\subprocess.py", line 224, in create_subprocess_exec
+    transport, protocol = await loop.subprocess_exec(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        stderr=stderr, **kwds)
+        ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\FL_LPT-845\AppData\Local\Programs\Python\Python314\Lib\asyncio\base_events.py", line 1798, in subprocess_exec
+    transport = await self._make_subprocess_transport(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        protocol, popen_args, False, stdin, stdout, stderr,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        bufsize, **kwargs)
+        ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\FL_LPT-845\AppData\Local\Programs\Python\Python314\Lib\asyncio\base_events.py", line 533, in _make_subprocess_transport
+    raise NotImplementedError
+NotImplementedError
+2026-04-01 13:33:37,231 | ERROR | app.api.routes | [2m2026-04-01 13:33:37[0m [[31m[1merror    [0m] [1mProofpoint job failed         [0m [36merror[0m=[35m[0m
+Traceback (most recent call last):
+  File "C:\Users\FL_LPT-845\source\POC\ProofPointService\app\api\routes.py", line 14, in run_proofpoint_job
+    context, page = await browser.start()
+                    ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\FL_LPT-845\source\POC\ProofPointService\app\services\browser.py", line 15, in start
+    self.playwright = await async_playwright().start()
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\FL_LPT-845\source\POC\ProofPointService\venv\Lib\site-packages\playwright\async_api\_context_manager.py", line 51, in start
+    return await self.__aenter__()
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\FL_LPT-845\source\POC\ProofPointService\venv\Lib\site-packages\playwright\async_api\_context_manager.py", line 46, in __aenter__
+    playwright = AsyncPlaywright(next(iter(done)).result())
+                                 ~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "C:\Users\FL_LPT-845\source\POC\ProofPointService\venv\Lib\site-packages\playwright\_impl\_transport.py", line 120, in connect
+    self._proc = await asyncio.create_subprocess_exec(
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<9 lines>...
+    )
+    ^
+  File "C:\Users\FL_LPT-845\AppData\Local\Programs\Python\Python314\Lib\asyncio\subprocess.py", line 224, in create_subprocess_exec
+    transport, protocol = await loop.subprocess_exec(
+                          ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+        stderr=stderr, **kwds)
+        ^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\FL_LPT-845\AppData\Local\Programs\Python\Python314\Lib\asyncio\base_events.py", line 1798, in subprocess_exec
+    transport = await self._make_subprocess_transport(
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        protocol, popen_args, False, stdin, stdout, stderr,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        bufsize, **kwargs)
+        ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\FL_LPT-845\AppData\Local\Programs\Python\Python314\Lib\asyncio\base_events.py", line 533, in _make_subprocess_transport
+    raise NotImplementedError
+NotImplementedError
+2026-04-01 13:33:37,232 | INFO | app.services.browser | [2m2026-04-01 13:33:37[0m [[32m[1minfo     [0m] [1mStopping browser              [0m
+2026-04-01 13:38:24,124 | INFO | app.main | [2m2026-04-01 13:38:24[0m [[32m[1minfo     [0m] [1mApp shutdown                  [0m
+2026-04-01 13:38:24,133 | INFO | app.db.database | [2m2026-04-01 13:38:24[0m [[32m[1minfo     [0m] [1mPostgreSQL pool closed        [0m
+2026-04-01 14:30:06,468 | INFO | app.main | [2m2026-04-01 14:30:06[0m [[32m[1minfo     [0m] [1mApp startup                   [0m
+2026-04-01 14:30:06,469 | INFO | app.db.database | [2m2026-04-01 14:30:06[0m [[32m[1minfo     [0m] [1mConnecting to PostgreSQL      [0m [36mdsn[0m=[35mpostgresql://postgres:admin@localhost:5432/ProofPoint[0m
+2026-04-01 14:32:29,288 | INFO | app.main | [2m2026-04-01 14:32:29[0m [[32m[1minfo     [0m] [1mApp startup                   [0m
+2026-04-01 14:32:29,288 | INFO | app.db.database | [2m2026-04-01 14:32:29[0m [[32m[1minfo     [0m] [1mConnecting to PostgreSQL      [0m [36mdsn[0m=[35mpostgresql://postgres:admin@localhost:5432/ProofPoint[0m
+2026-04-01 14:32:58,795 | INFO | app.services.proofpoint_service | [2m2026-04-01 14:32:58[0m [[32m[1minfo     [0m] [1mStarting Proofpoint sync job  [0m [36me_id[0m=[35m113404[0m
+2026-04-01 14:33:00,835 | INFO | app.services.proofpoint_service | [2m2026-04-01 14:33:00[0m [[32m[1minfo     [0m] [1mNavigating to login page      [0m [36murl[0m=[35mhttps://us1.proofpointessentials.com/app/login.php[0m
+2026-04-01 14:33:04,879 | INFO | app.services.proofpoint_service | [2m2026-04-01 14:33:04[0m [[32m[1minfo     [0m] [1mEmail submitted               [0m
+2026-04-01 14:33:10,085 | INFO | app.services.proofpoint_service | [2m2026-04-01 14:33:10[0m [[32m[1minfo     [0m] [1mPassword submitted            [0m
+2026-04-01 14:33:10,979 | INFO | app.services.proofpoint_service | [2m2026-04-01 14:33:10[0m [[32m[1minfo     [0m] [1mEULA popup detected           [0m
+2026-04-01 14:33:12,164 | INFO | app.services.proofpoint_service | [2m2026-04-01 14:33:12[0m [[32m[1minfo     [0m] [1mEULA popup closed             [0m
+2026-04-01 14:33:12,165 | INFO | app.services.proofpoint_service | [2m2026-04-01 14:33:12[0m [[32m[1minfo     [0m] [1mNavigating to CSV export page [0m [36murl[0m=[35m'https://us1.proofpointessentials.com/index01.php?mod_id=10&e_id=113404&mod_option=accounts&do_this=csv_export&mod_only=1&fa=csv'[0m
+2026-04-01 14:33:14,625 | ERROR | app.services.proofpoint_service | [2m2026-04-01 14:33:14[0m [[31m[1merror    [0m] [1mCSV download failed           [0m [36merror[0m=[35m'Page.goto: net::ERR_ABORTED at https://us1.proofpointessentials.com/index01.php?mod_id=10&e_id=113404&mod_option=accounts&do_this=csv_export&mod_only=1&fa=csv\nCall log:\n  - navigating to "https://us1.proofpointessentials.com/index01.php?mod_id=10&e_id=113404&mod_option=accounts&do_this=csv_export&mod_only=1&fa=csv", waiting until "domcontentloaded"\n'[0m
+Traceback (most recent call last):
+  File "C:\Users\FL_LPT-845\source\POC\ProofPointService\app\services\proofpoint_service.py", line 133, in _download_csv
+    page.goto(export_url, wait_until="domcontentloaded")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\FL_LPT-845\source\POC\ProofPointService\venv\Lib\site-packages\playwright\sync_api\_generated.py", line 9024, in goto
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.goto(
+        ^^^^^^^^^^^^^^^^^^^^
+            url=url, timeout=timeout, waitUntil=wait_until, referer=referer
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        )
+        ^
+    )
+    ^
+  File "C:\Users\FL_LPT-845\source\POC\ProofPointService\venv\Lib\site-packages\playwright\_impl\_sync_base.py", line 115, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "C:\Users\FL_LPT-845\source\POC\ProofPointService\venv\Lib\site-packages\playwright\_impl\_page.py", line 552, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\FL_LPT-845\source\POC\ProofPointService\venv\Lib\site-packages\playwright\_impl\_frame.py", line 145, in goto
+    await self._channel.send("goto", locals_to_params(locals()))
+  File "C:\Users\FL_LPT-845\source\POC\ProofPointService\venv\Lib\site-packages\playwright\_impl\_connection.py", line 61, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+    )
+    ^
+  File "C:\Users\FL_LPT-845\source\POC\ProofPointService\venv\Lib\site-packages\playwright\_impl\_connection.py", line 528, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.goto: net::ERR_ABORTED at https://us1.proofpointessentials.com/index01.php?mod_id=10&e_id=113404&mod_option=accounts&do_this=csv_export&mod_only=1&fa=csv
+Call log:
+  - navigating to "https://us1.proofpointessentials.com/index01.php?mod_id=10&e_id=113404&mod_option=accounts&do_this=csv_export&mod_only=1&fa=csv", waiting until "domcontentloaded"
+
+2026-04-01 14:33:15,248 | ERROR | app.api.routes | [2m2026-04-01 14:33:15[0m [[31m[1merror    [0m] [1mProofpoint job failed         [0m [36merror[0m=[35m'CSV download failed: Page.goto: net::ERR_ABORTED at https://us1.proofpointessentials.com/index01.php?mod_id=10&e_id=113404&mod_option=accounts&do_this=csv_export&mod_only=1&fa=csv\nCall log:\n  - navigating to "https://us1.proofpointessentials.com/index01.php?mod_id=10&e_id=113404&mod_option=accounts&do_this=csv_export&mod_only=1&fa=csv", waiting until "domcontentloaded"\n'[0m
+Traceback (most recent call last):
+  File "C:\Users\FL_LPT-845\source\POC\ProofPointService\app\services\proofpoint_service.py", line 133, in _download_csv
+    page.goto(export_url, wait_until="domcontentloaded")
+    ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\FL_LPT-845\source\POC\ProofPointService\venv\Lib\site-packages\playwright\sync_api\_generated.py", line 9024, in goto
+    self._sync(
+    ~~~~~~~~~~^
+        self._impl_obj.goto(
+        ^^^^^^^^^^^^^^^^^^^^
+            url=url, timeout=timeout, waitUntil=wait_until, referer=referer
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        )
+        ^
+    )
+    ^
+  File "C:\Users\FL_LPT-845\source\POC\ProofPointService\venv\Lib\site-packages\playwright\_impl\_sync_base.py", line 115, in _sync
+    return task.result()
+           ~~~~~~~~~~~^^
+  File "C:\Users\FL_LPT-845\source\POC\ProofPointService\venv\Lib\site-packages\playwright\_impl\_page.py", line 552, in goto
+    return await self._main_frame.goto(**locals_to_params(locals()))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\FL_LPT-845\source\POC\ProofPointService\venv\Lib\site-packages\playwright\_impl\_frame.py", line 145, in goto
+    await self._channel.send("goto", locals_to_params(locals()))
+  File "C:\Users\FL_LPT-845\source\POC\ProofPointService\venv\Lib\site-packages\playwright\_impl\_connection.py", line 61, in send
+    return await self._connection.wrap_api_call(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<2 lines>...
+    )
+    ^
+  File "C:\Users\FL_LPT-845\source\POC\ProofPointService\venv\Lib\site-packages\playwright\_impl\_connection.py", line 528, in wrap_api_call
+    raise rewrite_error(error, f"{parsed_st['apiName']}: {error}") from None
+playwright._impl._errors.Error: Page.goto: net::ERR_ABORTED at https://us1.proofpointessentials.com/index01.php?mod_id=10&e_id=113404&mod_option=accounts&do_this=csv_export&mod_only=1&fa=csv
+Call log:
+  - navigating to "https://us1.proofpointessentials.com/index01.php?mod_id=10&e_id=113404&mod_option=accounts&do_this=csv_export&mod_only=1&fa=csv", waiting until "domcontentloaded"
+
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\FL_LPT-845\source\POC\ProofPointService\app\api\routes.py", line 17, in run_proofpoint_job
+    result = await run_in_threadpool(service.run, e_id)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\FL_LPT-845\source\POC\ProofPointService\venv\Lib\site-packages\starlette\concurrency.py", line 32, in run_in_threadpool
+    return await anyio.to_thread.run_sync(func)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\FL_LPT-845\source\POC\ProofPointService\venv\Lib\site-packages\anyio\to_thread.py", line 63, in run_sync
+    return await get_async_backend().run_sync_in_worker_thread(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        func, args, abandon_on_cancel=abandon_on_cancel, limiter=limiter
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+  File "C:\Users\FL_LPT-845\source\POC\ProofPointService\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 2518, in run_sync_in_worker_thread
+    return await future
+           ^^^^^^^^^^^^
+  File "C:\Users\FL_LPT-845\source\POC\ProofPointService\venv\Lib\site-packages\anyio\_backends\_asyncio.py", line 1002, in run
+    result = context.run(func, *args)
+  File "C:\Users\FL_LPT-845\source\POC\ProofPointService\app\services\proofpoint_service.py", line 47, in run
+    csv_path = self._download_csv(page, e_id)
+  File "C:\Users\FL_LPT-845\source\POC\ProofPointService\app\services\proofpoint_service.py", line 147, in _download_csv
+    raise NavigationError(f"CSV download failed: {ex}") from ex
+app.core.exceptions.NavigationError: CSV download failed: Page.goto: net::ERR_ABORTED at https://us1.proofpointessentials.com/index01.php?mod_id=10&e_id=113404&mod_option=accounts&do_this=csv_export&mod_only=1&fa=csv
+Call log:
+  - navigating to "https://us1.proofpointessentials.com/index01.php?mod_id=10&e_id=113404&mod_option=accounts&do_this=csv_export&mod_only=1&fa=csv", waiting until "domcontentloaded"
+
+2026-04-01 14:47:32,431 | INFO | app.db.database | [2m2026-04-01 14:47:32[0m [[32m[1minfo     [0m] [1mDisconnected from PostgreSQL  [0m
+2026-04-01 14:47:32,431 | INFO | app.main | [2m2026-04-01 14:47:32[0m [[32m[1minfo     [0m] [1mApp shutdown                  [0m
+2026-04-01 14:47:58,998 | INFO | app.main | [2m2026-04-01 14:47:58[0m [[32m[1minfo     [0m] [1mApp startup                   [0m
+2026-04-01 14:47:58,998 | INFO | app.db.database | [2m2026-04-01 14:47:58[0m [[32m[1minfo     [0m] [1mConnecting to PostgreSQL      [0m [36mdsn[0m=[35mpostgresql://postgres:admin@localhost:5432/ProofPoint[0m
+2026-04-01 14:48:20,998 | INFO | app.services.proofpoint_service | [2m2026-04-01 14:48:20[0m [[32m[1minfo     [0m] [1mStarting Proofpoint sync job  [0m [36me_id[0m=[35m113404[0m
+2026-04-01 14:48:22,670 | INFO | app.services.proofpoint_service | [2m2026-04-01 14:48:22[0m [[32m[1minfo     [0m] [1mNavigating to login page      [0m [36murl[0m=[35mhttps://us1.proofpointessentials.com/app/login.php[0m
+2026-04-01 14:48:26,510 | INFO | app.services.proofpoint_service | [2m2026-04-01 14:48:26[0m [[32m[1minfo     [0m] [1mEmail submitted               [0m
+2026-04-01 14:48:33,370 | INFO | app.services.proofpoint_service | [2m2026-04-01 14:48:33[0m [[32m[1minfo     [0m] [1mPassword submitted            [0m
+2026-04-01 14:48:34,208 | INFO | app.services.proofpoint_service | [2m2026-04-01 14:48:34[0m [[32m[1minfo     [0m] [1mEULA popup detected           [0m
+2026-04-01 14:48:35,410 | INFO | app.services.proofpoint_service | [2m2026-04-01 14:48:35[0m [[32m[1minfo     [0m] [1mEULA popup closed             [0m
+2026-04-01 14:48:35,411 | INFO | app.services.proofpoint_service | [2m2026-04-01 14:48:35[0m [[32m[1minfo     [0m] [1mTriggering CSV download       [0m [36murl[0m=[35m'https://us1.proofpointessentials.com/index01.php?mod_id=10&e_id=113404&mod_option=accounts&do_this=csv_export&mod_only=1&fa=csv'[0m
+2026-04-01 14:48:38,457 | INFO | app.services.proofpoint_service | [2m2026-04-01 14:48:38[0m [[32m[1minfo     [0m] [1mCSV downloaded successfully   [0m [36mfile[0m=[35mC:\Users\FL_LPT-845\source\POC\ProofPointService\downloads\proofpoint_users_113404_20260401_144837.csv[0m
+2026-04-01 14:48:38,458 | INFO | app.services.proofpoint_service | [2m2026-04-01 14:48:38[0m [[32m[1minfo     [0m] [1mNavigating to licenses page   [0m [36murl[0m=[35mhttps://us1.proofpointessentials.com/i/113404/settings/licenses[0m
+2026-04-01 14:48:41,269 | INFO | app.services.proofpoint_service | [2m2026-04-01 14:48:41[0m [[32m[1minfo     [0m] [1mEULA popup detected           [0m
+2026-04-01 14:48:42,329 | INFO | app.services.proofpoint_service | [2m2026-04-01 14:48:42[0m [[32m[1minfo     [0m] [1mEULA popup closed             [0m
+2026-04-01 14:48:42,365 | INFO | app.services.proofpoint_service | [2m2026-04-01 14:48:42[0m [[32m[1minfo     [0m] [1mParsed user licenses          [0m [36mresult[0m=[35m{'licenses_count': 84, 'active_billed_count': 160, 'inactive_count': 0}[0m
+2026-04-01 14:48:42,373 | INFO | app.services.proofpoint_service | [2m2026-04-01 14:48:42[0m [[32m[1minfo     [0m] [1mParsed products               [0m [36mcount[0m=[35m2[0m
+2026-04-01 14:48:42,374 | INFO | app.services.proofpoint_service | [2m2026-04-01 14:48:42[0m [[32m[1minfo     [0m] [1mProofpoint sync job completed [0m [36mcsv_file[0m=[35mC:\Users\FL_LPT-845\source\POC\ProofPointService\downloads\proofpoint_users_113404_20260401_144837.csv[0m [36me_id[0m=[35m113404[0m
+2026-04-01 15:01:16,823 | INFO | app.db.database | [2m2026-04-01 15:01:16[0m [[32m[1minfo     [0m] [1mDisconnected from PostgreSQL  [0m
+2026-04-01 15:01:16,824 | INFO | app.main | [2m2026-04-01 15:01:16[0m [[32m[1minfo     [0m] [1mApp shutdown                  [0m
+2026-04-01 15:05:14,483 | INFO | app.main | [2m2026-04-01 15:05:14[0m [[32m[1minfo     [0m] [1mApp startup                   [0m
+2026-04-01 15:05:14,483 | INFO | app.db.database | [2m2026-04-01 15:05:14[0m [[32m[1minfo     [0m] [1mConnecting to PostgreSQL      [0m [36mdsn[0m=[35mpostgresql://postgres:admin@localhost:5432/ProofPoint[0m
+2026-04-01 15:05:37,558 | INFO | app.services.proofpoint_service | [2m2026-04-01 15:05:37[0m [[32m[1minfo     [0m] [1mStarting Proofpoint sync job  [0m [36me_id[0m=[35m113404[0m
+2026-04-01 15:05:39,315 | INFO | app.services.proofpoint_service | [2m2026-04-01 15:05:39[0m [[32m[1minfo     [0m] [1mNavigating to login page      [0m [36murl[0m=[35mhttps://us1.proofpointessentials.com/app/login.php[0m
+2026-04-01 15:05:43,221 | INFO | app.services.proofpoint_service | [2m2026-04-01 15:05:43[0m [[32m[1minfo     [0m] [1mEmail submitted               [0m
+2026-04-01 15:05:49,960 | INFO | app.services.proofpoint_service | [2m2026-04-01 15:05:49[0m [[32m[1minfo     [0m] [1mPassword submitted            [0m
+2026-04-01 15:05:50,724 | INFO | app.services.proofpoint_service | [2m2026-04-01 15:05:50[0m [[32m[1minfo     [0m] [1mEULA popup detected           [0m
+2026-04-01 15:05:51,902 | INFO | app.services.proofpoint_service | [2m2026-04-01 15:05:51[0m [[32m[1minfo     [0m] [1mEULA popup closed             [0m
+2026-04-01 15:05:51,903 | INFO | app.services.proofpoint_service | [2m2026-04-01 15:05:51[0m [[32m[1minfo     [0m] [1mTriggering CSV download       [0m [36murl[0m=[35m'https://us1.proofpointessentials.com/index01.php?mod_id=10&e_id=113404&mod_option=accounts&do_this=csv_export&mod_only=1&fa=csv'[0m
+2026-04-01 15:05:55,017 | INFO | app.services.proofpoint_service | [2m2026-04-01 15:05:55[0m [[32m[1minfo     [0m] [1mCSV downloaded successfully   [0m [36mfile[0m=[35mC:\Users\FL_LPT-845\source\POC\ProofPointService\downloads\proofpoint_users_113404_20260401_150554.csv[0m
+2026-04-01 15:05:55,018 | INFO | app.services.proofpoint_service | [2m2026-04-01 15:05:55[0m [[32m[1minfo     [0m] [1mNavigating to licenses page   [0m [36murl[0m=[35mhttps://us1.proofpointessentials.com/i/113404/settings/licenses[0m
+2026-04-01 15:05:57,881 | INFO | app.services.proofpoint_service | [2m2026-04-01 15:05:57[0m [[32m[1minfo     [0m] [1mEULA popup detected           [0m
+2026-04-01 15:05:58,936 | INFO | app.services.proofpoint_service | [2m2026-04-01 15:05:58[0m [[32m[1minfo     [0m] [1mEULA popup closed             [0m
+2026-04-01 15:05:58,972 | INFO | app.services.proofpoint_service | [2m2026-04-01 15:05:58[0m [[32m[1minfo     [0m] [1mParsed user licenses          [0m [36mresult[0m=[35m{'licenses_count': 84, 'active_billed_count': 160, 'inactive_count': 0}[0m
+2026-04-01 15:05:58,983 | INFO | app.services.proofpoint_service | [2m2026-04-01 15:05:58[0m [[32m[1minfo     [0m] [1mParsed products               [0m [36mcount[0m=[35m2[0m
+2026-04-01 15:05:58,984 | INFO | app.services.proofpoint_service | [2m2026-04-01 15:05:58[0m [[32m[1minfo     [0m] [1mProofpoint sync job completed [0m [36mcsv_file[0m=[35mC:\Users\FL_LPT-845\source\POC\ProofPointService\downloads\proofpoint_users_113404_20260401_150554.csv[0m [36me_id[0m=[35m113404[0m
+2026-04-01 15:10:13,042 | INFO | app.db.database | [2m2026-04-01 15:10:13[0m [[32m[1minfo     [0m] [1mDisconnected from PostgreSQL  [0m
+2026-04-01 15:10:13,043 | INFO | app.main | [2m2026-04-01 15:10:13[0m [[32m[1minfo     [0m] [1mApp shutdown                  [0m
+2026-04-01 15:13:21,982 | INFO | app.main | [2m2026-04-01 15:13:21[0m [[32m[1minfo     [0m] [1mApp startup                   [0m
+2026-04-01 15:13:21,982 | INFO | app.db.database | [2m2026-04-01 15:13:21[0m [[32m[1minfo     [0m] [1mConnecting to PostgreSQL      [0m [36mdsn[0m=[35mpostgresql://postgres:admin@localhost:5432/ProofPoint[0m
+2026-04-01 15:13:51,468 | INFO | app.services.proofpoint_service | [2m2026-04-01 15:13:51[0m [[32m[1minfo     [0m] [1mStarting Proofpoint sync job  [0m [36me_id[0m=[35m113404[0m
+2026-04-01 15:13:53,098 | INFO | app.services.proofpoint_service | [2m2026-04-01 15:13:53[0m [[32m[1minfo     [0m] [1mNavigating to login page      [0m [36murl[0m=[35mhttps://us1.proofpointessentials.com/app/login.php[0m
+2026-04-01 15:13:59,427 | INFO | app.services.proofpoint_service | [2m2026-04-01 15:13:59[0m [[32m[1minfo     [0m] [1mEmail submitted               [0m
+2026-04-01 15:14:04,591 | INFO | app.services.proofpoint_service | [2m2026-04-01 15:14:04[0m [[32m[1minfo     [0m] [1mPassword submitted            [0m
+2026-04-01 15:14:05,452 | INFO | app.services.proofpoint_service | [2m2026-04-01 15:14:05[0m [[32m[1minfo     [0m] [1mEULA popup detected           [0m
+2026-04-01 15:14:06,648 | INFO | app.services.proofpoint_service | [2m2026-04-01 15:14:06[0m [[32m[1minfo     [0m] [1mEULA popup closed             [0m
+2026-04-01 15:14:06,648 | INFO | app.services.proofpoint_service | [2m2026-04-01 15:14:06[0m [[32m[1minfo     [0m] [1mTriggering CSV download       [0m [36murl[0m=[35m'https://us1.proofpointessentials.com/index01.php?mod_id=10&e_id=113404&mod_option=accounts&do_this=csv_export&mod_only=1&fa=csv'[0m
+2026-04-01 15:14:09,658 | INFO | app.services.proofpoint_service | [2m2026-04-01 15:14:09[0m [[32m[1minfo     [0m] [1mCSV downloaded successfully   [0m [36mfile[0m=[35mC:\Users\FL_LPT-845\source\POC\ProofPointService\downloads\proofpoint_users_113404_20260401_151409.csv[0m
+2026-04-01 15:14:09,658 | INFO | app.services.proofpoint_service | [2m2026-04-01 15:14:09[0m [[32m[1minfo     [0m] [1mNavigating to licenses page   [0m [36murl[0m=[35mhttps://us1.proofpointessentials.com/i/113404/settings/licenses[0m
+2026-04-01 15:14:12,500 | INFO | app.services.proofpoint_service | [2m2026-04-01 15:14:12[0m [[32m[1minfo     [0m] [1mEULA popup detected           [0m
+2026-04-01 15:14:13,565 | INFO | app.services.proofpoint_service | [2m2026-04-01 15:14:13[0m [[32m[1minfo     [0m] [1mEULA popup closed             [0m
+2026-04-01 15:14:13,601 | INFO | app.services.proofpoint_service | [2m2026-04-01 15:14:13[0m [[32m[1minfo     [0m] [1mParsed user licenses          [0m [36mresult[0m=[35m{'licenses_count': 84, 'active_billed_count': 160, 'inactive_count': 0}[0m
+2026-04-01 15:14:13,611 | INFO | app.services.proofpoint_service | [2m2026-04-01 15:14:13[0m [[32m[1minfo     [0m] [1mParsed products               [0m [36mcount[0m=[35m2[0m
+2026-04-01 15:14:13,612 | INFO | app.services.proofpoint_service | [2m2026-04-01 15:14:13[0m [[32m[1minfo     [0m] [1mProofpoint sync job completed [0m [36mcsv_file[0m=[35mC:\Users\FL_LPT-845\source\POC\ProofPointService\downloads\proofpoint_users_113404_20260401_151409.csv[0m [36me_id[0m=[35m113404[0m
+2026-04-01 16:17:32,884 | INFO | app.db.database | [2m2026-04-01 16:17:32[0m [[32m[1minfo     [0m] [1mDisconnected from PostgreSQL  [0m
+2026-04-01 16:17:32,885 | INFO | app.main | [2m2026-04-01 16:17:32[0m [[32m[1minfo     [0m] [1mApp shutdown                  [0m
