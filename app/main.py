@@ -6,6 +6,7 @@ from app.core.logger import setup_logging, logger
 from app.db.database import db
 from app.db import queries
 from app.api.routes import router
+from app.api.acquire_v1 import router as acquire_router
 
 
 @asynccontextmanager
@@ -29,3 +30,4 @@ app = FastAPI(
 )
 
 app.include_router(router)
+app.include_router(acquire_router)   # POST /acquire — called by MSP Guardian

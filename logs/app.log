@@ -321,3 +321,39 @@ Call log:
 2026-04-01 15:14:13,612 | INFO | app.services.proofpoint_service | [2m2026-04-01 15:14:13[0m [[32m[1minfo     [0m] [1mProofpoint sync job completed [0m [36mcsv_file[0m=[35mC:\Users\FL_LPT-845\source\POC\ProofPointService\downloads\proofpoint_users_113404_20260401_151409.csv[0m [36me_id[0m=[35m113404[0m
 2026-04-01 16:17:32,884 | INFO | app.db.database | [2m2026-04-01 16:17:32[0m [[32m[1minfo     [0m] [1mDisconnected from PostgreSQL  [0m
 2026-04-01 16:17:32,885 | INFO | app.main | [2m2026-04-01 16:17:32[0m [[32m[1minfo     [0m] [1mApp shutdown                  [0m
+2026-06-01 12:22:06,154 | INFO | app.main | [2m2026-06-01 12:22:06[0m [[32m[1minfo     [0m] [1mApp startup                   [0m
+2026-06-01 12:22:06,154 | INFO | app.db.database | [2m2026-06-01 12:22:06[0m [[32m[1minfo     [0m] [1mConnecting to PostgreSQL      [0m [36mdsn[0m=[35mpostgresql://postgres:admin@localhost:5432/ProofPoint[0m
+2026-06-01 13:13:35,723 | INFO | app.main | [2m2026-06-01 13:13:35[0m [[32m[1minfo     [0m] [1mApp startup                   [0m
+2026-06-01 13:13:35,724 | INFO | app.db.database | [2m2026-06-01 13:13:35[0m [[32m[1minfo     [0m] [1mConnecting to PostgreSQL      [0m [36mdsn[0m=[35mpostgresql://postgres:admin@localhost:5432/ProofPoint[0m
+2026-06-01 13:30:05,483 | INFO | app.services.proofpoint_service | [2m2026-06-01 13:30:05[0m [[32m[1minfo     [0m] [1mStarting Proofpoint sync job  [0m [36me_id[0m=[35m113404[0m
+2026-06-01 13:30:08,405 | INFO | app.services.proofpoint_service | [2m2026-06-01 13:30:08[0m [[32m[1minfo     [0m] [1mNavigating to login page      [0m [36murl[0m=[35mhttps://us1.proofpointessentials.com/app/login.php[0m
+2026-06-01 13:30:14,683 | INFO | app.services.proofpoint_service | [2m2026-06-01 13:30:14[0m [[32m[1minfo     [0m] [1mEmail submitted               [0m
+2026-06-01 13:30:29,913 | INFO | app.services.proofpoint_service | [2m2026-06-01 13:30:29[0m [[32m[1minfo     [0m] [1mPassword submitted            [0m
+2026-06-01 13:30:31,009 | INFO | app.services.proofpoint_service | [2m2026-06-01 13:30:31[0m [[32m[1minfo     [0m] [1mEULA popup detected           [0m
+2026-06-01 13:30:32,227 | INFO | app.services.proofpoint_service | [2m2026-06-01 13:30:32[0m [[32m[1minfo     [0m] [1mEULA popup closed             [0m
+2026-06-01 13:30:32,227 | INFO | app.services.proofpoint_service | [2m2026-06-01 13:30:32[0m [[32m[1minfo     [0m] [1mTriggering CSV download       [0m [36murl[0m=[35m'https://us1.proofpointessentials.com/index01.php?mod_id=10&e_id=113404&mod_option=accounts&do_this=csv_export&mod_only=1&fa=csv'[0m
+2026-06-01 13:30:39,529 | INFO | app.services.proofpoint_service | [2m2026-06-01 13:30:39[0m [[32m[1minfo     [0m] [1mCSV downloaded successfully   [0m [36mfile[0m=[35mC:\Users\FL_LPT-831\Documents\ProofPointEssentials\downloads\proofpoint_users_113404_20260601_133039.csv[0m
+2026-06-01 13:30:39,529 | INFO | app.services.proofpoint_service | [2m2026-06-01 13:30:39[0m [[32m[1minfo     [0m] [1mNavigating to licenses page   [0m [36murl[0m=[35mhttps://us1.proofpointessentials.com/i/113404/settings/licenses[0m
+2026-06-01 13:30:43,094 | INFO | app.services.proofpoint_service | [2m2026-06-01 13:30:43[0m [[32m[1minfo     [0m] [1mEULA popup detected           [0m
+2026-06-01 13:30:44,154 | INFO | app.services.proofpoint_service | [2m2026-06-01 13:30:44[0m [[32m[1minfo     [0m] [1mEULA popup closed             [0m
+2026-06-01 13:30:44,172 | INFO | app.services.proofpoint_service | [2m2026-06-01 13:30:44[0m [[32m[1minfo     [0m] [1mParsed user licenses          [0m [36mresult[0m=[35m{'licenses_count': 84, 'active_billed_count': 174, 'inactive_count': 0}[0m
+2026-06-01 13:30:44,179 | INFO | app.services.proofpoint_service | [2m2026-06-01 13:30:44[0m [[32m[1minfo     [0m] [1mParsed products               [0m [36mcount[0m=[35m2[0m
+2026-06-01 13:30:44,180 | INFO | app.services.proofpoint_service | [2m2026-06-01 13:30:44[0m [[32m[1minfo     [0m] [1mProofpoint sync job completed [0m [36mcsv_file[0m=[35mC:\Users\FL_LPT-831\Documents\ProofPointEssentials\downloads\proofpoint_users_113404_20260601_133039.csv[0m [36me_id[0m=[35m113404[0m
+2026-06-02 12:15:13,454 | INFO | run_acquire_poc | 2026-06-02 12:15:13 [info     ] Acquire POC listening          port=8001
+2026-06-02 12:17:43,621 | INFO | run_acquire_poc | [2m2026-06-02 12:17:43[0m [[32m[1minfo     [0m] [1mAcquire POC listening         [0m [36mport[0m=[35m8001[0m
+2026-06-02 12:19:37,507 | INFO | run_acquire_poc | [2m2026-06-02 12:19:37[0m [[32m[1minfo     [0m] [1mAcquire POC listening         [0m [36mport[0m=[35m8001[0m
+2026-06-02 12:20:16,863 | INFO | run_acquire_poc | [2m2026-06-02 12:20:16[0m [[32m[1minfo     [0m] [1mAcquire POC listening         [0m [36mport[0m=[35m8001[0m
+2026-06-02 12:21:04,302 | INFO | app.services.proofpoint_service | [2m2026-06-02 12:21:04[0m [[32m[1minfo     [0m] [1mStarting Proofpoint sync job  [0m [36me_id[0m=[35m113404[0m
+2026-06-02 12:21:11,011 | INFO | app.services.proofpoint_service | [2m2026-06-02 12:21:11[0m [[32m[1minfo     [0m] [1mNavigating to login page      [0m [36murl[0m=[35mhttps://us1.proofpointessentials.com/app/login.php[0m
+2026-06-02 12:21:21,771 | INFO | app.services.proofpoint_service | [2m2026-06-02 12:21:21[0m [[32m[1minfo     [0m] [1mEmail submitted               [0m
+2026-06-02 12:21:41,531 | INFO | app.services.proofpoint_service | [2m2026-06-02 12:21:41[0m [[32m[1minfo     [0m] [1mPassword submitted            [0m
+2026-06-02 12:21:42,948 | INFO | app.services.proofpoint_service | [2m2026-06-02 12:21:42[0m [[32m[1minfo     [0m] [1mEULA popup detected           [0m
+2026-06-02 12:21:44,154 | INFO | app.services.proofpoint_service | [2m2026-06-02 12:21:44[0m [[32m[1minfo     [0m] [1mEULA popup closed             [0m
+2026-06-02 12:21:44,155 | INFO | app.services.proofpoint_service | [2m2026-06-02 12:21:44[0m [[32m[1minfo     [0m] [1mTriggering CSV download       [0m [36murl[0m=[35m'https://us1.proofpointessentials.com/index01.php?mod_id=10&e_id=113404&mod_option=accounts&do_this=csv_export&mod_only=1&fa=csv'[0m
+2026-06-02 12:21:47,314 | INFO | app.services.proofpoint_service | [2m2026-06-02 12:21:47[0m [[32m[1minfo     [0m] [1mCSV downloaded successfully   [0m [36mfile[0m=[35mC:\Users\FL_LPT-831\Documents\ProofPointEssentials\downloads\proofpoint_users_113404_20260602_122147.csv[0m
+2026-06-02 12:21:47,315 | INFO | app.services.proofpoint_service | [2m2026-06-02 12:21:47[0m [[32m[1minfo     [0m] [1mNavigating to licenses page   [0m [36murl[0m=[35mhttps://us1.proofpointessentials.com/i/113404/settings/licenses[0m
+2026-06-02 12:21:50,359 | INFO | app.services.proofpoint_service | [2m2026-06-02 12:21:50[0m [[32m[1minfo     [0m] [1mEULA popup detected           [0m
+2026-06-02 12:21:51,439 | INFO | app.services.proofpoint_service | [2m2026-06-02 12:21:51[0m [[32m[1minfo     [0m] [1mEULA popup closed             [0m
+2026-06-02 12:21:51,476 | INFO | app.services.proofpoint_service | [2m2026-06-02 12:21:51[0m [[32m[1minfo     [0m] [1mParsed user licenses          [0m [36mresult[0m=[35m{'licenses_count': 84, 'active_billed_count': 174, 'inactive_count': 0}[0m
+2026-06-02 12:21:51,483 | INFO | app.services.proofpoint_service | [2m2026-06-02 12:21:51[0m [[32m[1minfo     [0m] [1mParsed products               [0m [36mcount[0m=[35m2[0m
+2026-06-02 12:21:51,485 | INFO | app.services.proofpoint_service | [2m2026-06-02 12:21:51[0m [[32m[1minfo     [0m] [1mProofpoint sync job completed [0m [36mcsv_file[0m=[35mC:\Users\FL_LPT-831\Documents\ProofPointEssentials\downloads\proofpoint_users_113404_20260602_122147.csv[0m [36me_id[0m=[35m113404[0m
