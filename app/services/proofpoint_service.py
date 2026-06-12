@@ -10,13 +10,22 @@ from app.utils.helpers import safe_int, now_file_suffix
 
 
 class ProofpointSyncService:
-    def __init__(self) -> None:
-        self.base_url = settings.PROOFPOINT_BASE_URL
-        self.login_url = settings.PROOFPOINT_LOGIN_URL
-        self.email = settings.PROOFPOINT_EMAIL
-        self.password = settings.PROOFPOINT_PASSWORD
-        self.e_id = settings.PROOFPOINT_E_ID
-        self.timeout = settings.PLAYWRIGHT_TIMEOUT_MS
+    def __init__(self, credentials: dict | None = None) -> None:
+        """
+        Credentials can be supplied two ways:
+        1. Via the `credentials` dict (MSP Guardian / adapter path) — keys match
+           the blueprint credential_schema: PROOFPOINT_BASE_URL, PROOFPOINT_LOGIN_URL,
+           PROOFPOINT_EMAIL, PROOFPOINT_PASSWORD, PROOFPOINT_E_ID.
+        2. Via .env (local dev / standalone run) — falls back to settings values
+           when a key is absent from the dict.
+        """
+        creds = credentials or {}
+        self.base_url  = creds.get("PROOFPOINT_BASE_URL")  or settings.PROOFPOINT_BASE_URL
+        self.login_url = creds.get("PROOFPOINT_LOGIN_URL") or settings.PROOFPOINT_LOGIN_URL
+        self.email     = creds.get("PROOFPOINT_EMAIL")     or settings.PROOFPOINT_EMAIL
+        self.password  = creds.get("PROOFPOINT_PASSWORD")  or settings.PROOFPOINT_PASSWORD
+        self.e_id      = creds.get("PROOFPOINT_E_ID")      or settings.PROOFPOINT_E_ID
+        self.timeout   = settings.PLAYWRIGHT_TIMEOUT_MS
         self.download_dir = settings.download_path
 
     def run(self, e_id: int | None = None) -> dict[str, Any]:
@@ -97,8 +106,16 @@ class ProofpointSyncService:
             sign_in_btn2 = page.locator("button:has-text('Sign In'), input[type='submit']").first
             sign_in_btn2.click()
 
-            page.wait_for_load_state("networkidle")
-            logger.info("Password submitted")
+            # Proofpoint keeps background requests alive; networkidle often never fires.
+            try:
+                page.wait_for_function(
+                    "() => !window.location.href.toLowerCase().includes('login.php')",
+                    timeout=self.timeout,
+                )
+            except PlaywrightTimeoutError:
+                pass
+            page.wait_for_load_state("domcontentloaded")
+            logger.info("Password submitted", url=page.url)
 
             if "login.php" in page.url.lower():
                 raise LoginError("Login seems unsuccessful; still on login page")

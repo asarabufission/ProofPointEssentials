@@ -29,11 +29,14 @@ class Settings(BaseSettings):
     HEADLESS: bool = False
     PLAYWRIGHT_TIMEOUT_MS: int = 45000
 
-    POSTGRES_HOST: str
+    # Postgres is only needed by the legacy /proofpoint/run route (writes to DB).
+    # The /v1/acquire route (used by the connector engine) does not touch the DB.
+    # Defaults to empty strings so the worker container starts without DB env vars.
+    POSTGRES_HOST: str = ""
     POSTGRES_PORT: int = 5432
     POSTGRES_DB: str = "ProofPoint"
-    POSTGRES_USER: str
-    POSTGRES_PASSWORD: str
+    POSTGRES_USER: str = ""
+    POSTGRES_PASSWORD: str = ""
 
     @property
     def download_path(self) -> Path:
